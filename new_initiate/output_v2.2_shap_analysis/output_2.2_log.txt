@@ -1,0 +1,56 @@
+============================================================
+   矿山修复模式智能分类模型 - v2.2 (SHAP可解释性分析版) 运行日志  
+============================================================
+
+Excel 文件加载成功！
+数据维度: (587, 13)
+
+--- 开始数据预处理 ---
+已移除冗余特征: '植被指数'
+目标变量 '修复模式' 编码映射: {'工程修复': np.int64(0), '自然恢复': np.int64(1)}
+已对 '坡向' 进行周期性特征工程 (sin/cos变换)。
+已使用众数 '耕地' 填充 '土壤类型' 列的缺失值。
+已使用众数 '砖瓦用粘土' 填充 '矿种' 列的缺失值。
+已对 '土壤类型' 和 '矿种' 进行One-Hot编码。
+--- 数据预处理完成 ---
+
+
+--- 使用V2.1.1寻优得到的最佳参数 ---
+{'num_leaves': 26, 'max_depth': 7, 'reg_alpha': 0.4659, 'reg_lambda': 2.0557, 'scale_pos_weight': 1.7358}
+
+--- 使用最佳参数训练并评估最终模型 ---
+
+--- 最终模型的交叉验证评估报告 ---
+交叉验证准确率 (Accuracy): 0.8893 ± 0.0315
+交叉验证 AUC: 0.9388 ± 0.0295
+              precision    recall  f1-score   support
+
+        工程修复       0.91      0.78      0.84       215
+        自然恢复       0.88      0.95      0.92       372
+
+    accuracy                           0.89       587
+   macro avg       0.89      0.87      0.88       587
+weighted avg       0.89      0.89      0.89       587
+
+
+--- 开始生成并保存常规可视化图表 ---
+学习曲线图已保存至: output_v2.2_shap_analysis\output_2.2_learning_curve.png
+ROC曲线图已保存至: output_v2.2_shap_analysis\output_2.2_roc_curve.png
+LGBM特征重要性图已保存至: output_v2.2_shap_analysis\output_2.2_lgbm_feature_importance.png
+混淆矩阵图已保存至: output_v2.2_shap_analysis\output_2.2_confusion_matrix.png
+--- 常规可视化图表生成完毕 ---
+
+--- 开始将结果保存到Excel文件 ---
+评估报告已成功保存至: output_v2.2_shap_analysis\output_2.2_evaluation_report.xlsx
+
+--- 开始执行SHAP可解释性分析 ---
+
+!!!!!!!!!!!!!!!!!!!!!!!!! 发生错误 !!!!!!!!!!!!!!!!!!!!!!!!!
+Traceback (most recent call last):
+  File "D:\Postgraduate\项目\Code\new_initiate\L2.2.py", line 252, in <module>
+    analyze_with_shap(final_model, X, output_dir)
+  File "D:\Postgraduate\项目\Code\new_initiate\L2.2.py", line 115, in analyze_with_shap
+    shap.summary_plot(shap_values_for_positive_class, X, plot_type="bar", show=False)
+  File "D:\anaconda3\envs\jiangxi\lib\site-packages\shap\plots\_beeswarm.py", line 624, in summary_legacy
+    assert len(shap_values.shape) != 1, "Summary plots need a matrix of shap_values, not a vector."
+AssertionError: Summary plots need a matrix of shap_values, not a vector.

@@ -1,0 +1,17 @@
+Best Threshold: 0.5989
+Test Acc: 0.9655
+Test F1: 0.9773
+Test AUC: 0.9550
+
+Classification Report (Tuned):
+              precision    recall  f1-score   support
+
+        自然恢复       1.00      0.87      0.93        15
+        工程修复       0.96      1.00      0.98        43
+
+    accuracy                           0.97        58
+   macro avg       0.98      0.93      0.95        58
+weighted avg       0.97      0.97      0.96        58
+
+CV Summary:
+{'accuracy_mean': np.float64(0.9439407955596669), 'accuracy_std': 0.02883042207131315, 'f1_mean': np.float64(0.9631790104698142), 'f1_std': 0.018280438158513518, 'auc_mean': np.float64(0.9712324929971988), 'auc_std': 0.04017592507594283}

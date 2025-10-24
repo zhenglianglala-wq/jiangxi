@@ -1,0 +1,5 @@
+output_lightgbm_v6_3\models\lightgbm_fold1.pkl
+output_lightgbm_v6_3\models\lightgbm_fold2.pkl
+output_lightgbm_v6_3\models\lightgbm_fold3.pkl
+output_lightgbm_v6_3\models\lightgbm_fold4.pkl
+output_lightgbm_v6_3\models\lightgbm_fold5.pkl

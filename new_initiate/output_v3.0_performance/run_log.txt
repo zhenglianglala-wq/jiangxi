@@ -1,0 +1,90 @@
+================================================================================
+Running v3.0-Performance (LightGBM + Optuna + SMOTE + SHAP)
+================================================================================
+Loaded train_all_points.xlsx shape=(587, 13)
+
+--- preprocess_data start ---
+目标标签映射: {'工程修复': np.int64(0), '自然恢复': np.int64(1)}
+坡向已转换为坡向_cos / 坡向_sin
+移除冗余列: 植被指数
+已用众数填充 土壤类型 -> 耕地
+已用众数填充 矿种 -> 砖瓦用粘土
+已对类别特征进行 One-Hot 编码: ['土壤类型', '矿种']
+--- preprocess_data done ---
+
+
+--- feature_engineering start ---
+添加: 坡度等级 (坡度 -> bins)
+添加交叉特征: 土壤x矿种 (并 One-Hot)
+--- feature_engineering done ---
+
+Generating correlation heatmap ...
+Saved: output_v3.0_performance\feature_correlation_heatmap.png
+Start Optuna tuning for 30 trials ...
+[32m[I 2025-10-24 11:50:07,679][0m Trial 0 finished with value: 0.7471217263775404 and parameters: {'learning_rate': 0.029689431764782295, 'num_leaves': 48, 'max_depth': 6, 'min_child_samples': 46, 'reg_alpha': 0.33711901357843244, 'reg_lambda': 1.7214005447144198, 'subsample': 0.8684523590136506, 'colsample_bytree': 0.8540372594847354}. Best is trial 0 with value: 0.7471217263775404.[0m
+[32m[I 2025-10-24 11:50:14,013][0m Trial 1 finished with value: 0.7299438508275717 and parameters: {'learning_rate': 0.015177513443079365, 'num_leaves': 21, 'max_depth': 5, 'min_child_samples': 81, 'reg_alpha': 0.9833356953339872, 'reg_lambda': 2.9614121719227544, 'subsample': 0.7225291911145236, 'colsample_bytree': 0.8177432526280071}. Best is trial 0 with value: 0.7471217263775404.[0m
+[32m[I 2025-10-24 11:50:19,716][0m Trial 2 finished with value: 0.735282631468678 and parameters: {'learning_rate': 0.036192931137891085, 'num_leaves': 59, 'max_depth': 9, 'min_child_samples': 48, 'reg_alpha': 0.24851174763470263, 'reg_lambda': 4.823420479105371, 'subsample': 0.723051288240365, 'colsample_bytree': 0.5627644503647642}. Best is trial 0 with value: 0.7471217263775404.[0m
+[32m[I 2025-10-24 11:50:20,164][0m Trial 3 finished with value: 0.7381579719254139 and parameters: {'learning_rate': 0.021759418103440117, 'num_leaves': 48, 'max_depth': 12, 'min_child_samples': 54, 'reg_alpha': 4.204404179838388, 'reg_lambda': 0.8948487463697496, 'subsample': 0.6612855828264657, 'colsample_bytree': 0.8544830875735081}. Best is trial 0 with value: 0.7471217263775404.[0m
+[32m[I 2025-10-24 11:50:20,851][0m Trial 4 finished with value: 0.7430915566729521 and parameters: {'learning_rate': 0.024767365595897435, 'num_leaves': 50, 'max_depth': 10, 'min_child_samples': 21, 'reg_alpha': 0.8861946616709682, 'reg_lambda': 0.9564490938915798, 'subsample': 0.9193136576712606, 'colsample_bytree': 0.5582822407121115}. Best is trial 0 with value: 0.7471217263775404.[0m
+[32m[I 2025-10-24 11:50:21,579][0m Trial 5 finished with value: 0.741465744814582 and parameters: {'learning_rate': 0.0468065164406342, 'num_leaves': 50, 'max_depth': 10, 'min_child_samples': 13, 'reg_alpha': 0.4733802318425673, 'reg_lambda': 3.212473532570894, 'subsample': 0.658379205293576, 'colsample_bytree': 0.8443104066581516}. Best is trial 0 with value: 0.7471217263775404.[0m
+[32m[I 2025-10-24 11:50:22,170][0m Trial 6 finished with value: 0.7419618688455898 and parameters: {'learning_rate': 0.03276652562370973, 'num_leaves': 62, 'max_depth': 12, 'min_child_samples': 40, 'reg_alpha': 0.5670652231849121, 'reg_lambda': 1.6274276782225767, 'subsample': 0.6567404034523262, 'colsample_bytree': 0.7024861350538352}. Best is trial 0 with value: 0.7471217263775404.[0m
+[32m[I 2025-10-24 11:50:22,773][0m Trial 7 finished with value: 0.7422174732872407 and parameters: {'learning_rate': 0.01581145578541774, 'num_leaves': 31, 'max_depth': 8, 'min_child_samples': 21, 'reg_alpha': 4.517328826713644, 'reg_lambda': 1.353845921628991, 'subsample': 0.8907583526632482, 'colsample_bytree': 0.7453064683221293}. Best is trial 0 with value: 0.7471217263775404.[0m
+[32m[I 2025-10-24 11:50:23,253][0m Trial 8 finished with value: 0.735220615964802 and parameters: {'learning_rate': 0.05460426034232037, 'num_leaves': 33, 'max_depth': 10, 'min_child_samples': 79, 'reg_alpha': 4.068384668237028, 'reg_lambda': 0.20883560412336133, 'subsample': 0.7048743733557046, 'colsample_bytree': 0.5668579860005779}. Best is trial 0 with value: 0.7471217263775404.[0m
+[32m[I 2025-10-24 11:50:23,642][0m Trial 9 finished with value: 0.7264747538235911 and parameters: {'learning_rate': 0.06794535755882766, 'num_leaves': 57, 'max_depth': 5, 'min_child_samples': 41, 'reg_alpha': 3.7017808152806833, 'reg_lambda': 3.486890577942522, 'subsample': 0.9142363132109066, 'colsample_bytree': 0.9125878313951485}. Best is trial 0 with value: 0.7471217263775404.[0m
+[32m[I 2025-10-24 11:50:24,000][0m Trial 10 finished with value: 0.7497959354703542 and parameters: {'learning_rate': 0.18005427336433205, 'num_leaves': 38, 'max_depth': 3, 'min_child_samples': 98, 'reg_alpha': 2.046951765281102, 'reg_lambda': 2.1627707249320216, 'subsample': 0.5492876747192804, 'colsample_bytree': 0.9803012675480425}. Best is trial 10 with value: 0.7497959354703542.[0m
+[32m[I 2025-10-24 11:50:24,483][0m Trial 11 finished with value: 0.7556061177456526 and parameters: {'learning_rate': 0.17809086863020468, 'num_leaves': 40, 'max_depth': 3, 'min_child_samples': 99, 'reg_alpha': 1.9985017588772072, 'reg_lambda': 2.145832831435621, 'subsample': 0.5722476854579358, 'colsample_bytree': 0.9888528708329881}. Best is trial 11 with value: 0.7556061177456526.[0m
+[32m[I 2025-10-24 11:50:24,902][0m Trial 12 finished with value: 0.7514829247852504 and parameters: {'learning_rate': 0.19666282026100904, 'num_leaves': 37, 'max_depth': 3, 'min_child_samples': 99, 'reg_alpha': 2.2602889594433426, 'reg_lambda': 2.297980973644038, 'subsample': 0.5047127581992029, 'colsample_bytree': 0.9739414010727697}. Best is trial 11 with value: 0.7556061177456526.[0m
+[32m[I 2025-10-24 11:50:25,320][0m Trial 13 finished with value: 0.7538730358265242 and parameters: {'learning_rate': 0.196727287561894, 'num_leaves': 24, 'max_depth': 3, 'min_child_samples': 99, 'reg_alpha': 2.499521027853311, 'reg_lambda': 2.5959706812118384, 'subsample': 0.5031313753918081, 'colsample_bytree': 0.9979941956113444}. Best is trial 11 with value: 0.7556061177456526.[0m
+[32m[I 2025-10-24 11:50:25,707][0m Trial 14 finished with value: 0.7472021789231091 and parameters: {'learning_rate': 0.11419800626677717, 'num_leaves': 16, 'max_depth': 4, 'min_child_samples': 79, 'reg_alpha': 3.1388526587607735, 'reg_lambda': 4.126858211039562, 'subsample': 0.5725071077845133, 'colsample_bytree': 0.9954917827202143}. Best is trial 11 with value: 0.7556061177456526.[0m
+[32m[I 2025-10-24 11:50:26,233][0m Trial 15 finished with value: 0.7236220406452964 and parameters: {'learning_rate': 0.1050924372696326, 'num_leaves': 25, 'max_depth': 6, 'min_child_samples': 66, 'reg_alpha': 1.6214043030209355, 'reg_lambda': 2.7109163499918596, 'subsample': 0.5979246372486657, 'colsample_bytree': 0.9258284753692938}. Best is trial 11 with value: 0.7556061177456526.[0m
+[32m[I 2025-10-24 11:50:26,640][0m Trial 16 finished with value: 0.751834904672114 and parameters: {'learning_rate': 0.11574066759340351, 'num_leaves': 26, 'max_depth': 3, 'min_child_samples': 90, 'reg_alpha': 3.0297989920800883, 'reg_lambda': 3.6078084193166533, 'subsample': 0.5128328739481229, 'colsample_bytree': 0.6706205370181308}. Best is trial 11 with value: 0.7556061177456526.[0m
+[32m[I 2025-10-24 11:50:27,054][0m Trial 17 finished with value: 0.7201139744395558 and parameters: {'learning_rate': 0.07979505479411707, 'num_leaves': 42, 'max_depth': 7, 'min_child_samples': 69, 'reg_alpha': 3.0189264697852396, 'reg_lambda': 2.1430133284969517, 'subsample': 0.5938854525321686, 'colsample_bytree': 0.9189713614065274}. Best is trial 11 with value: 0.7556061177456526.[0m
+[32m[I 2025-10-24 11:50:27,429][0m Trial 18 finished with value: 0.7497984496124032 and parameters: {'learning_rate': 0.15495891865632963, 'num_leaves': 43, 'max_depth': 4, 'min_child_samples': 93, 'reg_alpha': 1.7326660489824524, 'reg_lambda': 3.9987167389544442, 'subsample': 0.8094113304736894, 'colsample_bytree': 0.7885209100529105}. Best is trial 11 with value: 0.7556061177456526.[0m
+[32m[I 2025-10-24 11:50:27,849][0m Trial 19 finished with value: 0.7419895244081292 and parameters: {'learning_rate': 0.0818073589058923, 'num_leaves': 31, 'max_depth': 4, 'min_child_samples': 88, 'reg_alpha': 2.6157158225075037, 'reg_lambda': 0.0050882331238009115, 'subsample': 0.9834849442219521, 'colsample_bytree': 0.6282307567511443}. Best is trial 11 with value: 0.7556061177456526.[0m
+[32m[I 2025-10-24 11:50:28,286][0m Trial 20 finished with value: 0.7184160905091138 and parameters: {'learning_rate': 0.13986526926230503, 'num_leaves': 18, 'max_depth': 5, 'min_child_samples': 66, 'reg_alpha': 1.4057168296586677, 'reg_lambda': 4.9027247627367485, 'subsample': 0.5407865751765584, 'colsample_bytree': 0.898933117225491}. Best is trial 11 with value: 0.7556061177456526.[0m
+[32m[I 2025-10-24 11:50:28,673][0m Trial 21 finished with value: 0.7529771632097213 and parameters: {'learning_rate': 0.1214294579417012, 'num_leaves': 26, 'max_depth': 3, 'min_child_samples': 89, 'reg_alpha': 2.9553041743371233, 'reg_lambda': 3.551411012552286, 'subsample': 0.5032960248342707, 'colsample_bytree': 0.6918271600260807}. Best is trial 11 with value: 0.7556061177456526.[0m
+[32m[I 2025-10-24 11:50:29,044][0m Trial 22 finished with value: 0.7600603394091766 and parameters: {'learning_rate': 0.1977875266881456, 'num_leaves': 25, 'max_depth': 3, 'min_child_samples': 100, 'reg_alpha': 2.551560284518918, 'reg_lambda': 2.535980264547459, 'subsample': 0.614201310891913, 'colsample_bytree': 0.6231501291073651}. Best is trial 22 with value: 0.7600603394091766.[0m
+[32m[I 2025-10-24 11:50:29,481][0m Trial 23 finished with value: 0.7566897129687827 and parameters: {'learning_rate': 0.010041708097823362, 'num_leaves': 22, 'max_depth': 4, 'min_child_samples': 100, 'reg_alpha': 2.546274473868976, 'reg_lambda': 2.5264047678232955, 'subsample': 0.6269090181492369, 'colsample_bytree': 0.5073903600371215}. Best is trial 22 with value: 0.7600603394091766.[0m
+[32m[I 2025-10-24 11:50:29,854][0m Trial 24 finished with value: 0.7566235072281584 and parameters: {'learning_rate': 0.01000864640490233, 'num_leaves': 21, 'max_depth': 4, 'min_child_samples': 82, 'reg_alpha': 3.5060811841497594, 'reg_lambda': 1.979473718917042, 'subsample': 0.6324236020892589, 'colsample_bytree': 0.5234110991659272}. Best is trial 22 with value: 0.7600603394091766.[0m
+[32m[I 2025-10-24 11:50:30,262][0m Trial 25 finished with value: 0.7508849780012572 and parameters: {'learning_rate': 0.010898164750275269, 'num_leaves': 20, 'max_depth': 6, 'min_child_samples': 84, 'reg_alpha': 3.815530532598822, 'reg_lambda': 1.7831850189898013, 'subsample': 0.6223209420987094, 'colsample_bytree': 0.5130774822386716}. Best is trial 22 with value: 0.7600603394091766.[0m
+[32m[I 2025-10-24 11:50:30,621][0m Trial 26 finished with value: 0.7622576995600251 and parameters: {'learning_rate': 0.010166083324537065, 'num_leaves': 22, 'max_depth': 4, 'min_child_samples': 73, 'reg_alpha': 4.9905704263285955, 'reg_lambda': 2.931349107297881, 'subsample': 0.7802913143399564, 'colsample_bytree': 0.5012142657797775}. Best is trial 26 with value: 0.7622576995600251.[0m
+[32m[I 2025-10-24 11:50:31,070][0m Trial 27 finished with value: 0.7462191493819402 and parameters: {'learning_rate': 0.01346348923341491, 'num_leaves': 29, 'max_depth': 7, 'min_child_samples': 72, 'reg_alpha': 4.787242931317475, 'reg_lambda': 2.8793307861222193, 'subsample': 0.7711585123434045, 'colsample_bytree': 0.6315295180700553}. Best is trial 26 with value: 0.7622576995600251.[0m
+[32m[I 2025-10-24 11:50:31,506][0m Trial 28 finished with value: 0.7352407291011943 and parameters: {'learning_rate': 0.0216580140555694, 'num_leaves': 35, 'max_depth': 5, 'min_child_samples': 61, 'reg_alpha': 3.4652524291890843, 'reg_lambda': 3.1443321294535034, 'subsample': 0.7957387249896085, 'colsample_bytree': 0.6175488756459685}. Best is trial 26 with value: 0.7622576995600251.[0m
+[32m[I 2025-10-24 11:50:31,942][0m Trial 29 finished with value: 0.7567659752776033 and parameters: {'learning_rate': 0.01251566780518047, 'num_leaves': 16, 'max_depth': 6, 'min_child_samples': 76, 'reg_alpha': 4.954651151988227, 'reg_lambda': 2.5499914354958526, 'subsample': 0.6916560224910739, 'colsample_bytree': 0.5981528758634888}. Best is trial 26 with value: 0.7622576995600251.[0m
+Optuna best value: 0.7622576995600251
+Optuna best params: {'learning_rate': 0.010166083324537065, 'num_leaves': 22, 'max_depth': 4, 'min_child_samples': 73, 'reg_alpha': 4.9905704263285955, 'reg_lambda': 2.931349107297881, 'subsample': 0.7802913143399564, 'colsample_bytree': 0.5012142657797775}
+Using tuned params: {'learning_rate': 0.010166083324537065, 'num_leaves': 22, 'max_depth': 4, 'min_child_samples': 73, 'reg_alpha': 4.9905704263285955, 'reg_lambda': 2.931349107297881, 'subsample': 0.7802913143399564, 'colsample_bytree': 0.5012142657797775}
+
+--- train_and_evaluate start ---
+Model params: {'objective': 'binary', 'random_state': 42, 'n_estimators': 300, 'learning_rate': 0.010166083324537065, 'num_leaves': 22, 'max_depth': 4, 'reg_alpha': 4.9905704263285955, 'reg_lambda': 2.931349107297881, 'subsample': 0.7802913143399564, 'colsample_bytree': 0.5012142657797775, 'verbose': -1, 'min_child_samples': 73}
+Applying SMOTE to balance classes...
+Before: [215 372] After: [372 372]
+Running cross validation ...
+CV Accuracy: 0.8252 ± 0.0385
+CV AUC     : 0.9102 ± 0.0144
+Training final model on full data ...
+Final model trained.
+
+Classification report (CV predictions):
+              precision    recall  f1-score   support
+
+        工程修复       0.81      0.85      0.83       372
+        自然恢复       0.84      0.80      0.82       372
+
+    accuracy                           0.83       744
+   macro avg       0.83      0.83      0.83       744
+weighted avg       0.83      0.83      0.83       744
+
+--- train_and_evaluate done ---
+
+Generating visualizations ...
+Saved: output_v3.0_performance\learning_curve.png
+Saved: output_v3.0_performance\feature_importance.png
+Saved: output_v3.0_performance\confusion_matrix.png
+Running SHAP analysis ...
+Saved: output_v3.0_performance\shap_summary_bar.png
+Saved: output_v3.0_performance\shap_summary_dot.png
+Saved shap_values.npy
+Saved evaluation Excel: output_v3.0_performance\evaluation_report.xlsx
+
+All done. Outputs saved to: output_v3.0_performance
